@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Make or Do Exercise</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #ffffff;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1.2rem;
+      color: #1f2f1f;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e2e0d4;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff0000;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.3px;
+    }
+
+    h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #5f6e5a;
+      margin-left: 10px;
+    }
+
+    .subhead {
+      color: #5f6e5a;
+      border-left: 4px solid #fdc20a;
+      padding-left: 1rem;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+
+    .question-item {
+      background: #fefcf5;
+      border-radius: 18px;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid #fdc20a;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .q-number {
+      font-weight: 700;
+      color: #065e93;
+      min-width: 2.4rem;
+      font-size: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 500;
+      color: #1f2f1f;
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .q-text .blank-indicator {
+      display: inline-block;
+      min-width: 80px;
+      border-bottom: 2px dashed #e2e0d4;
+      margin: 0 4px;
+      padding: 0 6px;
+      color: #065e93;
+      font-weight: 600;
+    }
+
+    .verb-input {
+      background: #fefcf5;
+      border: 1px solid #e2e0d4;
+      border-radius: 60px;
+      padding: 6px 14px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #1f2f1f;
+      width: 120px;
+      max-width: 100%;
+      transition: 0.15s;
+      margin: 2px 0;
+    }
+
+    .verb-input:focus {
+      outline: none;
+      border-color: #065e93;
+      background: #f8f9f5;
+    }
+
+    .verb-input.correct {
+      border-color: #2f8f4a;
+      background: #f0f9ec;
+    }
+
+    .verb-input.wrong {
+      border-color: #cc4a3a;
+      background: #fdf0ec;
+    }
+
+    .feedback {
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-left: 2.8rem;
+      width: 100%;
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+
+    .correct-text {
+      color: #2a7a3a;
+    }
+
+    .incorrect-text {
+      color: #b85d3a;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.8rem 0 1rem;
+    }
+
+    button {
+      background: #fefcf5;
+      border: 1px solid #e2e0d4;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f2f1f;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #f5f0e8;
+      border-color: #c9c3b8;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #ff0000;
+      border-color: #cc0000;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #cc0000;
+      border-color: #990000;
+    }
+
+    .btn-secondary {
+      background: #fdc20a;
+      border-color: #e0aa00;
+      color: #1f2f1f;
+    }
+
+    .btn-secondary:hover {
+      background: #e0aa00;
+    }
+
+    .score-box {
+      background: #f8f5f0;
+      border-radius: 40px;
+      padding: 0.6rem 1.2rem;
+      margin: 0.8rem 0 0.2rem;
+      font-weight: 600;
+      color: #065e93;
+      border: 1px solid #e2e0d4;
+      display: inline-block;
+    }
+
+    .score-box span {
+      font-weight: 700;
+      color: #065e93;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #5f6e5a;
+      margin-top: 1rem;
+      padding: 0.6rem 1rem;
+      background: #fefcf5;
+      border-radius: 30px;
+      border: 1px solid #e2e0d4;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #7c8e72;
+      margin-top: 2rem;
+    }
+
+    .acelingua-badge {
+      display: inline-block;
+      background: #065e93;
+      color: white;
+      padding: 2px 12px;
+      border-radius: 30px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 650px) {
+      .card {
+        padding: 1.2rem;
+      }
+      .verb-input {
+        width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <h1>Make or Do <small>choose the correct form</small></h1>
+    <div class="subhead">Type the correct form of 'make' or 'do' in each blank.</div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="actions">
+      <button id="checkBtn" class="btn-primary">Check Answers</button>
+      <button id="resetBtn" class="btn-secondary">Reset All</button>
+    </div>
+
+    <div id="scoreDisplay" class="score-box">
+      <span id="scoreText">Score: 0 / 20</span>
+    </div>
+
+    <div class="note">
+      💡 <strong>Hint:</strong> 'Make' often means create or produce. 'Do' often means perform an action or task.
+    </div>
+
+    <div class="acelingua-badge">Acelingua · GitHub Pages</div>
+
+  </div>
+  <footer>Make or Do · grammar practice · self-check exercise</footer>
+</div>
+
+<script>
+  // ============================================================
+  // QUESTION DATA (20 items)
+  // ============================================================
+  const questions = [
+    { q: "John worked hard and ____________ his best at his job, but he still wasn't promoted.", correct: "did" },
+    { q: "The teenagers were ____________ such a noise that the neighbour called the police.", correct: "making" },
+    { q: "She ____________ a payment on her debt every month. Soon she'll have finished paying it off.", correct: "makes" },
+    { q: "So many chores to ____________! I need to clean the bathroom and the kitchen, hoover and change all the beds.", correct: "do" },
+    { q: "Sorry, I ____________ a mistake. The restaurant isn't here, but on another street.", correct: "made" },
+    { q: "It's late, and we should go home. Let's ____________ a move.", correct: "make" },
+    { q: "Unfortunately, his business ____________ a huge loss last year and had to close down.", correct: "made" },
+    { q: "If you don't speak English, you'll find it hard to ____________ business in the UK.", correct: "do" },
+    { q: "He ____________ a promise to his grandmother that he'd never fight anyone ever again.", correct: "made" },
+    { q: "I called the hotel and ____________ a reservation for two people for Saturday the 16th.", correct: "made" },
+    { q: "The washing machine flooded and the water ____________ a lot of damage. All the carpets had to be replaced.", correct: "did" },
+    { q: "She ____________ a lot of lists of things to do, but she never does any of the things!", correct: "makes" },
+    { q: "Unfortunately, all the students ____________ very badly on the test.", correct: "did" },
+    { q: "Children ____________ such a mess! I spend my whole life tidying up!", correct: "make" },
+    { q: "The car was ____________ 90 miles per hour on the motorway when it was stopped by the police.", correct: "doing" },
+    { q: "John went outside to ____________ a phone call.", correct: "make" },
+    { q: "Lucy has decided to ____________ a course this autumn. She's going to study Spanish.", correct: "do" },
+    { q: "My grandmother loves ____________ crosswords.", correct: "doing" },
+    { q: "Anne ____________ a good point. She said that it's often cheaper to fly in the UK than take the train.", correct: "made" },
+    { q: "If I were to ____________ a prediction, I'd say that it'll rain this afternoon.", correct: "make" }
+  ];
+
+  // ============================================================
+  // STATE
+  // ============================================================
+  let userAnswers = new Array(20).fill("");
+
+  // ============================================================
+  // RENDER
+  // ============================================================
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    if (!container) return;
+    container.innerHTML = "";
+
+    questions.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "question-item";
+
+      const numberSpan = document.createElement("span");
+      numberSpan.className = "q-number";
+      numberSpan.textContent = `${idx+1}.`;
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "q-text";
+
+      const parts = item.q.split("____________");
+      if (parts.length === 2) {
+        textSpan.innerHTML = `${parts[0]} <span class="blank-indicator"></span> ${parts[1]}`;
+      } else {
+        textSpan.textContent = item.q;
+      }
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "verb-input";
+      input.id = `input-${idx}`;
+      input.placeholder = "type here…";
+      input.autocomplete = "off";
+
+      if (userAnswers[idx] && userAnswers[idx] !== "") {
+        input.value = userAnswers[idx];
+      }
+
+      input.addEventListener("input", (e) => {
+        userAnswers[idx] = e.target.value.trim();
+        input.classList.remove("correct", "wrong");
+        const fb = document.getElementById(`fb-${idx}`);
+        if (fb) fb.innerHTML = "";
+        const scoreSpan = document.getElementById("scoreText");
+        if (scoreSpan && !scoreSpan.innerText.includes("Click")) {
+          // keep it neutral
+        }
+      });
+
+      const feedbackDiv = document.createElement("div");
+      feedbackDiv.className = "feedback";
+      feedbackDiv.id = `fb-${idx}`;
+
+      div.appendChild(numberSpan);
+      div.appendChild(textSpan);
+      div.appendChild(input);
+      div.appendChild(feedbackDiv);
+      container.appendChild(div);
+    });
+  }
+
+  // ============================================================
+  // CHECK ANSWERS
+  // ============================================================
+  function checkAnswers() {
+    let correctCount = 0;
+    let allFilled = true;
+
+    for (let i = 0; i < questions.length; i++) {
+      const input = document.getElementById(`input-${i}`);
+      const fb = document.getElementById(`fb-${i}`);
+      if (!input || !fb) continue;
+
+      const userVal = userAnswers[i] || "";
+      const expected = questions[i].correct;
+
+      const normalizedUser = userVal.trim().toLowerCase();
+      const normalizedExpected = expected.toLowerCase();
+
+      const isCorrect = (normalizedUser === normalizedExpected);
+      const isFilled = (userVal.trim() !== "");
+
+      if (!isFilled) allFilled = false;
+
+      input.classList.remove("correct", "wrong");
+      if (isFilled) {
+        if (isCorrect) {
+          input.classList.add("correct");
+          correctCount++;
+          fb.innerHTML = `✓ Correct`;
+          fb.className = "feedback correct-text";
+        } else {
+          input.classList.add("wrong");
+          fb.innerHTML = `✗ Incorrect.`;
+          fb.className = "feedback incorrect-text";
+        }
+      } else {
+        fb.innerHTML = `⏳ Type your answer.`;
+        fb.className = "feedback";
+        fb.style.color = "#a0854a";
+      }
+    }
+
+    const scoreSpan = document.getElementById("scoreText");
+    if (scoreSpan) {
+      if (!allFilled) {
+        scoreSpan.innerHTML = `Score: ${correctCount} / 20 &nbsp; (${20 - correctCount} remaining, some blank)`;
+      } else {
+        scoreSpan.innerHTML = `Score: ${correctCount} / 20`;
+      }
+    }
+
+    saveToLocal();
+  }
+
+  // ============================================================
+  // RESET
+  // ============================================================
+  function resetAll() {
+    for (let i = 0; i < questions.length; i++) {
+      const input = document.getElementById(`input-${i}`);
+      const fb = document.getElementById(`fb-${i}`);
+      if (input) {
+        input.value = "";
+        input.classList.remove("correct", "wrong");
+      }
+      if (fb) {
+        fb.innerHTML = "";
+        fb.className = "feedback";
+        fb.style.color = "";
+      }
+      userAnswers[i] = "";
+    }
+    const scoreSpan = document.getElementById("scoreText");
+    if (scoreSpan) {
+      scoreSpan.innerHTML = `Score: 0 / 20`;
+    }
+    saveToLocal();
+  }
+
+  // ============================================================
+  // LOCAL STORAGE
+  // ============================================================
+  function saveToLocal() {
+    try {
+      localStorage.setItem("makeDoAnswers", JSON.stringify(userAnswers));
+    } catch (e) {}
+  }
+
+  function loadFromLocal() {
+    try {
+      const stored = localStorage.getItem("makeDoAnswers");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length === questions.length) {
+          for (let i = 0; i < parsed.length; i++) {
+            if (parsed[i] && parsed[i] !== "") {
+              userAnswers[i] = parsed[i];
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // ============================================================
+  // INIT
+  // ============================================================
+  function init() {
+    loadFromLocal();
+    renderQuestions();
+    for (let i = 0; i < questions.length; i++) {
+      const input = document.getElementById(`input-${i}`);
+      if (input && userAnswers[i] && userAnswers[i] !== "") {
+        input.value = userAnswers[i];
+      }
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", checkAnswers);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+</script>
+
+</body>
+</html>
